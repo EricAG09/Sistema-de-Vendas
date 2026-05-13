@@ -1,0 +1,30 @@
+<form class="form-grid" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="grid-2">
+    <label class="form-label">
+      Nome
+      <input class="input" type="text" formControlName="name" placeholder="Nome do cliente" />
+    </label>
+    <label class="form-label">
+      Telefone
+      <input class="input" type="text" formControlName="phone" placeholder="(00) 00000-0000" />
+    </label>
+  </div>
+  <label class="form-label">
+    E-mail
+    <input class="input" type="email" formControlName="email" placeholder="cliente@dominio.com" />
+  </label>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid || submitting">
+      @if (submitting) {
+        <app-spinner />
+        <span>Salvando...</span>
+      } @else {
+        <span>{{ editing ? 'Atualizar cliente' : 'Salvar cliente' }}</span>
+      }
+    </button>
+    @if (editing) {
+      <button class="btn btn-secondary" type="button" [disabled]="submitting" (click)="cancel.emit()">Cancelar</button>
+    }
+  </div>
+</form>

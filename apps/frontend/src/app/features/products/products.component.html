@@ -1,0 +1,33 @@
+<section class="feature-layout">
+  <div class="card-light feature-panel">
+    <app-page-header
+      eyebrow="Produtos"
+      title="Catálogo e controle de estoque"
+      [badge]="total + ' itens'" />
+    @if (feedback) {
+      <p class="helper-text" [class.error-text]="feedbackType === 'error'">{{ feedback }}</p>
+    }
+    <app-product-form
+      [editing]="editing"
+      [submitting]="submitting"
+      (save)="save($event)"
+      (cancel)="clearEditing()" />
+  </div>
+
+  <div class="card-light feature-panel">
+    <app-page-header eyebrow="Lista" title="Produtos cadastrados" />
+    <app-product-list [products]="products" (edit)="setEditing($event)" (remove)="remove($event)" />
+
+    @if (total > pageSize) {
+      <nav class="pagination">
+        <button class="btn btn-secondary" type="button" [disabled]="page <= 1" (click)="goToPage(page - 1)">
+          Anterior
+        </button>
+        <span class="page-info">Página {{ page }} de {{ totalPages }}</span>
+        <button class="btn btn-secondary" type="button" [disabled]="page >= totalPages" (click)="goToPage(page + 1)">
+          Próxima
+        </button>
+      </nav>
+    }
+  </div>
+</section>

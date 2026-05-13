@@ -1,0 +1,21 @@
+<section class="feature-layout">
+  <div class="card-light feature-panel">
+    <app-page-header
+      eyebrow="Clientes"
+      title="Cadastro e controle da carteira"
+      [badge]="clients.length + ' registros'" />
+    @if (feedback) {
+      <p class="helper-text" [class.error-text]="feedbackType === 'error'">{{ feedback }}</p>
+    }
+    <app-client-form
+      [editing]="editing"
+      [submitting]="submitting"
+      (save)="save($event)"
+      (cancel)="clearEditing()" />
+  </div>
+
+  <div class="card-light feature-panel">
+    <app-page-header eyebrow="Lista" title="Clientes cadastrados" />
+    <app-client-list [clients]="clients" (edit)="setEditing($event)" (remove)="remove($event)" />
+  </div>
+</section>

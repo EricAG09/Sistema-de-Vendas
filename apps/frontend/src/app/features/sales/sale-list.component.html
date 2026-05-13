@@ -1,0 +1,74 @@
+<div class="sales-history-toolbar">
+  <label class="form-label inline">
+    Data
+    <input
+      type="date"
+      class="input"
+      [ngModel]="selectedDate()"
+      (ngModelChange)="selectedDate.set($event)" />
+  </label>
+  <div class="toolbar-actions">
+    <button type="button" class="btn btn-secondary btn-sm" (click)="setToday()">Hoje</button>
+    <button type="button" class="btn btn-secondary btn-sm" (click)="showAll()">Todas</button>
+  </div>
+</div>
+
+<div class="sales-history-summary">
+  <div class="summary-chip">
+    <span class="summary-label">Vendas</span>
+    <strong>{{ dayCount() }}</strong>
+  </div>
+  <div class="summary-chip">
+    <span class="summary-label">Itens vendidos</span>
+    <strong>{{ dayItems() }}</strong>
+  </div>
+  <div class="summary-chip highlight">
+    <span class="summary-label">Total</span>
+    <strong>{{ dayTotal() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+  </div>
+</div>
+
+@if (filteredSales().length) {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Cliente</th>
+          <th>Itens</th>
+          <th>Subtotal</th>
+          <th>Desconto</th>
+          <th>Total</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (sale of filteredSales(); track sale.id) {
+          <tr>
+            <td>{{ sale.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ sale.client_name || sale.client_id }}</td>
+            <td>
+              <ul class="sale-items">
+                @for (item of sale.items; track item.id) {
+                  <li>{{ item.quantity }}× {{ item.product_name || ('#' + item.product_id) }}</li>
+                }
+              </ul>
+            </td>
+            <td>{{ sale.total_amount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>{{ sale.discount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td><strong>{{ sale.final_amount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></td>
+            <td class="row-actions">
+              <button class="link-button danger" type="button" (click)="remove.emit(sale.id)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  @if (selectedDate()) {
+    <app-empty-state message="Nenhuma venda nesta data." />
+  } @else {
+    <app-empty-state message="Nenhuma venda registrada ainda." />
+  }
+}

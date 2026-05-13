@@ -1,0 +1,28 @@
+.auth-form {
+  padding: 1.8rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: rgba(15, 23, 42, 0.62);
+}
+
+.error-box {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.footer-link {
+  margin: 0;
+  color: rgba(15, 23, 42, 0.68);
+
+  a {
+    color: #0f766e;
+    font-weight: 700;
+  }
+}

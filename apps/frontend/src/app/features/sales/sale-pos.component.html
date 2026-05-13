@@ -1,0 +1,137 @@
+<div class="pos">
+  <div class="pos-row">
+    <label class="form-label">
+      Cliente
+      <select class="select" [ngModel]="clientId()" (ngModelChange)="setClient($event)">
+        <option [ngValue]="null">Selecione um cliente</option>
+        @for (client of clients; track client.id) {
+          <option [ngValue]="client.id">{{ client.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="form-label">
+      Buscar produto
+      <input
+        class="input"
+        type="text"
+        placeholder="Digite o nome do produto"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)" />
+    </label>
+  </div>
+
+  <div class="pos-body">
+    <div class="pos-catalog-wrap">
+      <h3 class="cart-title">Catálogo</h3>
+      @if (filteredProducts().length) {
+        <div class="pos-catalog">
+          @for (product of filteredProducts(); track product.id) {
+            <article class="product-tile">
+              <header>
+                <span class="product-name">{{ product.name }}</span>
+                <span class="product-price">{{ product.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+              </header>
+              <span class="product-stock">Estoque: {{ product.stock_quantity }}</span>
+
+              <div class="tile-actions">
+                @if (inCartQty(product.id) > 0) {
+                  <span class="muted">No carrinho: {{ inCartQty(product.id) }}</span>
+                }
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                  [disabled]="!canAdd(product)"
+                  (click)="addProduct(product)">
+                  {{ inCartQty(product.id) > 0 ? 'Adicionar +1' : 'Adicionar' }}
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <app-empty-state message="Nenhum produto disponível para venda." />
+      }
+    </div>
+
+    <aside class="cart-panel">
+      <h3 class="cart-title">Itens da venda</h3>
+      @if (cart.items().length) {
+        <div class="cart-list">
+          @for (line of cart.items(); track line.product.id) {
+            <div class="cart-line">
+              <div class="cart-line-main">
+                <strong>{{ line.product.name }}</strong>
+                <span class="muted">
+                  {{ line.product.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }} cada
+                </span>
+              </div>
+              <div class="cart-line-qty">
+                <button
+                  type="button"
+                  class="step-btn"
+                  title="Diminuir"
+                  (click)="updateQuantity(line.product.id, line.quantity - 1)">−</button>
+                <input
+                  class="input qty-input"
+                  type="number"
+                  title="Quantidade"
+                  placeholder="Qtd"
+                  min="1"
+                  [max]="line.product.stock_quantity"
+                  [ngModel]="line.quantity"
+                  (ngModelChange)="updateQuantity(line.product.id, $event)" />
+                <button
+                  type="button"
+                  class="step-btn"
+                  title="Aumentar"
+                  [disabled]="line.quantity >= line.product.stock_quantity"
+                  (click)="updateQuantity(line.product.id, line.quantity + 1)">+</button>
+              </div>
+              <div class="cart-line-sub">
+                <strong>{{ (+line.product.price * line.quantity) | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+                <button class="link-button danger" type="button" (click)="cart.remove(line.product.id)">
+                  Remover
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <app-empty-state message="Adicione produtos ao carrinho." />
+      }
+
+      <div class="totals">
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <strong>{{ cart.subtotal() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+        </div>
+        <div class="totals-row" [class.muted]="!cart.hasDiscount()">
+          <span>Desconto (5% acima de R$ 100,00)</span>
+          <strong>- {{ cart.discount() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+        </div>
+        <div class="totals-row final">
+          <span>Total</span>
+          <strong>{{ cart.final() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+        </div>
+        @if (cart.hasDiscount()) {
+          <span class="badge badge-paid">Desconto aplicado</span>
+        }
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" [disabled]="!hasCart() || submitting" (click)="checkout()">
+            @if (submitting) {
+              <app-spinner />
+              <span>Finalizando...</span>
+            } @else {
+              <span>Finalizar venda</span>
+            }
+          </button>
+          <button class="btn btn-secondary" type="button" (click)="reset()" [disabled]="submitting">
+            Limpar
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

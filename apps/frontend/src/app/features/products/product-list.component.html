@@ -1,0 +1,40 @@
+@if (products.length) {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Preço</th>
+          <th>Peso</th>
+          <th>Estoque</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.id) {
+          <tr>
+            <td>
+              <strong>{{ product.name }}</strong>
+              @if (product.description) {
+                <div class="muted">{{ product.description }}</div>
+              }
+            </td>
+            <td>{{ product.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+            <td>{{ product.weight ? (product.weight + ' kg') : '-' }}</td>
+            <td>
+              <span class="stock-pill" [class.low]="isLowStock(product)">
+                {{ product.stock_quantity }} un.
+              </span>
+            </td>
+            <td class="row-actions">
+              <button class="link-button" type="button" (click)="edit.emit(product)">Editar</button>
+              <button class="link-button danger" type="button" (click)="remove.emit(product.id)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <app-empty-state message="Nenhum produto cadastrado ainda." />
+}

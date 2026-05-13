@@ -1,0 +1,34 @@
+<app-auth-layout
+  variant="alt"
+  heroTitle="Construa uma operação simples, organizada e isolada por usuário."
+  heroDescription="Roteamento lazy, guard, interceptor e uma base limpa para evoluir conforme o seu negócio crescer.">
+  <form class="card-light auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <h2 class="page-title">Criar conta</h2>
+    <p class="subtitle">Registre seu acesso e comece a gerenciar a sua loja.</p>
+
+    <label class="form-label">
+      Nome
+      <input class="input" type="text" formControlName="name" placeholder="Seu nome" />
+    </label>
+    <label class="form-label">
+      E-mail
+      <input class="input" type="email" formControlName="email" placeholder="voce@empresa.com" />
+    </label>
+    <label class="form-label">
+      Senha
+      <input class="input" type="password" formControlName="password" placeholder="Mínimo de 8 caracteres" />
+    </label>
+
+    @if (errorMessage) {
+      <div class="error-box">{{ errorMessage }}</div>
+    }
+
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Criando...' : 'Criar conta' }}
+    </button>
+
+    <p class="footer-link">
+      Já tem conta? <a routerLink="/auth/login">Fazer login</a>
+    </p>
+  </form>
+</app-auth-layout>

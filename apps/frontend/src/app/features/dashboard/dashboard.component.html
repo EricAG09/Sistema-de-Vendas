@@ -1,0 +1,41 @@
+<section class="dashboard">
+  <div class="hero card-light">
+    <app-page-header
+      eyebrow="Resumo operacional"
+      title="Dashboard da Loja AG"
+      subtitle="Tudo filtrado por usuário logado. O backend garante isolamento por user_id em todas as consultas."
+      eyebrowVariant="light" />
+
+    <div class="metrics">
+      <app-metric-card
+        label="Receita do mês"
+        [value]="monthlyRevenueFormatted"
+        hint="Soma final das vendas do mês atual" />
+      <app-metric-card
+        label="Total de vendas"
+        [value]="(metrics?.total_sales ?? 0).toString()"
+        hint="Quantidade de pedidos registrados" />
+      <app-metric-card
+        label="Total de clientes"
+        [value]="(metrics?.total_clients ?? 0).toString()"
+        hint="Carteira associada à conta" />
+      <app-metric-card
+        label="Total de produtos"
+        [value]="(metrics?.total_products ?? 0).toString()"
+        hint="Itens cadastrados no catálogo" />
+    </div>
+
+    @if (metrics?.lowest_stock_product; as lowest) {
+      <div class="low-stock-card">
+        <span class="eyebrow dark">Estoque mais baixo</span>
+        <strong>{{ lowest.name }}</strong>
+        <span>{{ lowest.stock_quantity }} unidade(s) disponíveis</span>
+      </div>
+    }
+  </div>
+
+  <section class="chart-card card-light">
+    <app-page-header eyebrow="Visão rápida" title="Indicadores principais" />
+    <canvas #chartCanvas></canvas>
+  </section>
+</section>

@@ -1,0 +1,29 @@
+<app-auth-layout
+  heroTitle="Controle seus clientes, vendas e métricas em um único lugar."
+  heroDescription="Um SaaS enxuto, multiusuário e pronto para crescer com separação clara entre autenticação, gestão comercial e dashboard.">
+  <form class="card-light auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <h2 class="page-title">Entrar</h2>
+    <p class="subtitle">Use sua conta para acessar o painel.</p>
+
+    <label class="form-label">
+      E-mail
+      <input class="input" type="email" formControlName="email" placeholder="voce@empresa.com" />
+    </label>
+    <label class="form-label">
+      Senha
+      <input class="input" type="password" formControlName="password" placeholder="Sua senha" />
+    </label>
+
+    @if (errorMessage) {
+      <div class="error-box">{{ errorMessage }}</div>
+    }
+
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Entrando...' : 'Entrar' }}
+    </button>
+
+    <p class="footer-link">
+      Não tem conta? <a routerLink="/auth/register">Criar acesso</a>
+    </p>
+  </form>
+</app-auth-layout>

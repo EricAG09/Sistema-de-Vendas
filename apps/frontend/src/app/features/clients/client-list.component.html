@@ -1,0 +1,29 @@
+@if (clients.length) {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Telefone</th>
+          <th>E-mail</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (client of clients; track client.id) {
+          <tr>
+            <td>{{ client.name }}</td>
+            <td>{{ client.phone || '-' }}</td>
+            <td>{{ client.email || '-' }}</td>
+            <td class="row-actions">
+              <button class="link-button" type="button" (click)="edit.emit(client)">Editar</button>
+              <button class="link-button danger" type="button" (click)="remove.emit(client.id)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <app-empty-state message="Nenhum cliente cadastrado ainda." />
+}

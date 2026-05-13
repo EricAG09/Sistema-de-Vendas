@@ -1,0 +1,36 @@
+<div class="shell">
+  @if (loading.active()) {
+    <div class="global-progress" role="progressbar" aria-label="Carregando"><span></span></div>
+  }
+  <aside class="sidebar card">
+    <div class="brand">
+      <div class="brand-mark">AG</div>
+      <div>
+        <p class="eyebrow">Loja AG</p>
+        <h1 class="page-title">Painel do SaaS</h1>
+      </div>
+    </div>
+
+    <nav class="menu">
+      @for (item of menu; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+      }
+    </nav>
+
+    <button type="button" class="btn btn-secondary logout" (click)="logout()">Sair</button>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar card">
+      <div>
+        <p class="eyebrow">Gestão para pequenos negócios</p>
+        <h2 class="page-title">Organização, métricas e controle</h2>
+      </div>
+      <span class="status-pill">Multiusuário com isolamento por usuário</span>
+    </header>
+
+    <main class="content card-light">
+      <router-outlet />
+    </main>
+  </div>
+</div>

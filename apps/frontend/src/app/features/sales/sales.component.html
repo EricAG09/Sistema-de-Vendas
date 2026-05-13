@@ -1,0 +1,21 @@
+<section class="sales-layout">
+  <div class="card-light feature-panel">
+    <app-page-header
+      eyebrow="Vendas"
+      title="PDV — registre vendas com múltiplos produtos"
+      [badge]="sales.length + ' vendas'" />
+    @if (feedback) {
+      <p class="helper-text" [class.error-text]="feedbackType === 'error'">{{ feedback }}</p>
+    }
+    <app-sale-pos
+      [clients]="clients"
+      [products]="products"
+      [submitting]="submitting"
+      (confirm)="finalize($event)" />
+  </div>
+
+  <div class="card-light feature-panel">
+    <app-page-header eyebrow="Histórico" title="Últimas vendas" />
+    <app-sale-list [sales]="sales" (remove)="remove($event)" />
+  </div>
+</section>
